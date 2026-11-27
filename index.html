@@ -1,97 +1,702 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Project Page</title>
-<style>
-  :root {
-    --bg:   #ffffff;
-    --fg:   #1a1d1f;
-    --mute: #6b7a82;
-    --rule: #e3e8ea;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg:   #14171a;
-      --fg:   #e8ecee;
-      --mute: #9aa7ae;
-      --rule: #2a3034;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg:   #14171a;
-    --fg:   #e8ecee;
-    --mute: #9aa7ae;
-    --rule: #2a3034;
-  }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  * { box-sizing: border-box; }
+  <meta name="title" content="Belief-Based Geometric Policy Composition for Shared Autonomy">
+  <meta name="description" content="BAGEL combines Bayesian goal inference with belief-weighted geometric policy composition, embedding the operator directly in the task geometry and adapting control authority online.">
+  <meta name="keywords" content="shared autonomy, teleoperation, intent inference, geometric policy composition, Riemannian Motion Policies, arbitration, robotics">
+  <meta name="author" content="Anonymous Authors">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="language" content="English">
 
-  html, body { height: 100%; }
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Belief-Based Geometric Policy Composition for Shared Autonomy">
+  <meta property="og:description" content="BAGEL combines Bayesian goal inference with belief-weighted geometric policy composition, embedding the operator directly in the task geometry and adapting control authority online.">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="shared autonomy">
+  <meta property="article:tag" content="teleoperation">
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 16px;
-    -webkit-font-smoothing: antialiased;
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Belief-Based Geometric Policy Composition for Shared Autonomy">
+  <meta name="twitter:description" content="BAGEL combines Bayesian goal inference with belief-weighted geometric policy composition, embedding the operator directly in the task geometry and adapting control authority online.">
+
+  <meta name="citation_title" content="Belief-Based Geometric Policy Composition for Shared Autonomy">
+  <meta name="citation_author" content="Anonymous">
+  <meta name="citation_publication_date" content="2026">
+
+  <meta name="theme-color" content="#6b7280">
+  <meta name="msapplication-TileColor" content="#6b7280">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Belief-Based Geometric Policy Composition for Shared Autonomy</title>
+
+  <link rel="icon" type="image/svg+xml" href="static/images/site_icon.svg">
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/site_icon.png">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Belief-Based Geometric Policy Composition for Shared Autonomy",
+    "description": "BAGEL combines Bayesian goal inference with belief-weighted geometric policy composition, embedding the operator directly in the task geometry and adapting control authority online.",
+    "author": [{"@type": "Person", "name": "Anonymous Authors"}],
+    "datePublished": "2026",
+    "keywords": ["shared autonomy", "teleoperation", "intent inference", "geometric policy composition", "Riemannian Motion Policies"],
+    "isAccessibleForFree": true
   }
-
-  main {
-    max-width: 30rem;
-    width: 100%;
-    text-align: center;
-  }
-
-  h1 {
-    margin: 0 0 1.25rem;
-    font-size: 1.375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  /* Animated ellipsis: . .. ... .... and back.
-     Only opacity is animated, so the heading never shifts. */
-  .dots i {
-    font-style: normal;
-  }
-  .dots i:nth-child(2) { animation: d2 1.6s steps(1, end) infinite; }
-  .dots i:nth-child(3) { animation: d3 1.6s steps(1, end) infinite; }
-  .dots i:nth-child(4) { animation: d4 1.6s steps(1, end) infinite; }
-
-  @keyframes d2 { 0% { opacity: 0 } 25%, 100% { opacity: 1 } }
-  @keyframes d3 { 0% { opacity: 0 } 50%, 100% { opacity: 1 } }
-  @keyframes d4 { 0% { opacity: 0 } 75%, 100% { opacity: 1 } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .dots i { animation: none; }
-  }
-
-  hr {
-    border: 0;
-    border-top: 1px solid var(--rule);
-    margin: 1.75rem auto;
-    width: 3rem;
-  }
-
-  p {
-    margin: 0;
-    color: var(--mute);
-    font-size: 0.9375rem;
-  }
-</style>
+  </script>
+  
 </head>
 <body>
-  <main>
-    <h1>Project page coming soon<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i><i>.</i></span></h1>
-    <hr>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              Belief-Based Geometric Policy Composition for Shared Autonomy
+            </h1>
+            <div class="is-size-5 publication-authors"><span class="author-block">Anonymous Authors</span></div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark is-coming-soon"
+                  aria-disabled="true" title="Coming soon">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper <small>(coming soon)</small></span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark is-coming-soon"
+                  aria-disabled="true" title="Coming soon">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code <small>(coming soon)</small></span>
+                  </a>
+                </span>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video class="summary-video" src="static/videos/summary/summary.mp4" poster="static/images/summary_poster.png"
+             controls playsinline preload="metadata" aria-label="Summary video"></video>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Key points</h2>
+        <div class="content has-text-left key-points">
+          <ul>
+            <li><strong>Problem.</strong> Shared autonomy must infer the operator's intent while balancing autonomous assistance with direct operator control. When goal estimates select the assistance or set control authority, the assistance can conflict with the operator whenever they need to deviate from the predicted motion.</li>
+            <li><strong>Approach.</strong> BAGEL combines Bayesian goal inference with belief-weighted geometric policy composition using Riemannian Motion Policies.</li>
+            <li><strong>Operator input in two roles.</strong> Operator input serves both as evidence for goal inference and as a direct control policy, so the operator can redirect the robot when autonomous guidance is insufficient.</li>
+            <li><strong>Adaptive authority.</strong> A separate belief adjusts the relative influence of operator input and autonomous assistance on the robot's motion.</li>
+            <li><strong>Analysis.</strong> Viewed as a virtual mechanical system, the composition is passive under fixed policy weights, and the storage changes induced by belief updates are bounded.</li>
+            <li><strong>Simulation.</strong> High task success in planar navigation and <i>SE</i>(3) manipulation across increasingly complex settings.</li>
+            <li><strong>Real-robot study.</strong> With 18 participants, BAGEL achieves objective performance comparable to fixed arbitration, but is significantly preferred over it and receives higher assistance-specific ratings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+
+    <div class="columns is-multiline key-ideas">
+      <div class="column is-half">
+        <div class="key-idea" data-part="geometry" tabindex="0">
+          <h3 class="title is-5">Geometric policy composition</h3>
+          <p>
+            A single scalar weight cannot trade off operator and autonomy differently along different directions.
+            BAGEL composes all behaviors with Riemannian Motion Policies, whose metrics let each policy act where it matters and leave other directions to the rest.
+            The goal and authority beliefs scale these metrics, setting how much each policy contributes.
+          </p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="key-idea" data-part="operator" tabindex="0">
+          <h3 class="title is-5">Operator as a geometric policy</h3>
+          <p>
+            The operator's input is not only evidence for the goal: BAGEL adds it as a velocity-tracking policy, so the operator can redirect the robot when autonomous guidance is insufficient.
+            Its metric grows as the robot deviates from the command, giving the operator more influence before any explicit arbitration.
+          </p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="key-idea" data-part="goal" tabindex="0">
+          <h3 class="title is-5">Goal belief inference</h3>
+          <p>
+            Each candidate goal has a policy that attracts the robot toward it.
+            Instead of committing to one goal, BAGEL weights all of them by a belief that favors goals agreeing with the operator's commands.
+            A relative-entropy constraint keeps the belief, and thus the motion, from changing abruptly.
+          </p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="key-idea" data-part="authority" tabindex="0">
+          <h3 class="title is-5">Authority belief update</h3>
+          <p>
+            A confident goal estimate can still be wrong.
+            BAGEL therefore keeps a separate belief over authority: goal confidence shifts control toward the assistance, while disagreement with the operator shifts it back.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="overview-figure">
+      <img src="static/images/method_overview_simplified.png" alt="Overview of one BAGEL step: belief update followed by policy composition" loading="lazy"/>
+      <!-- Highlighted when hovering the matching method card; positions measured for the 2400x954 export -->
+      <div class="overview-region" data-part="geometry" style="left: 35%; top: 60.5%; width: 64%; height: 36.8%;"></div>
+      <div class="overview-region" data-part="operator" style="left: 2.8%; top: 8.5%; width: 26.5%; height: 22.5%;"></div>
+      <div class="overview-region" data-part="operator" style="left: 50%; top: 86.5%; width: 9%; height: 10.5%;"></div>
+      <div class="overview-region" data-part="goal" style="left: 36%; top: 7%; width: 26.5%; height: 14.5%;"></div>
+      <div class="overview-region" data-part="goal" style="left: 35.2%; top: 61%; width: 13.8%; height: 34.5%;"></div>
+      <div class="overview-region" data-part="goal" style="left: 50%; top: 54.5%; width: 9.3%; height: 29%;"></div>
+      <div class="overview-region" data-part="authority" style="left: 36%; top: 23.5%; width: 26.5%; height: 19.5%;"></div>
+      <div class="overview-region" data-part="authority" style="left: 60%; top: 61%; width: 24.5%; height: 36%;"></div>
+    </figure>
+    <p class="figure-caption overview-caption">
+      <strong>One step of BAGEL.</strong>
+      At the <strong>current step</strong> (left), the robot is at some state in its task space.
+      Each candidate goal has a goal-directed policy that attracts the robot toward it.
+      The operator commands a desired motion in the tangent space at the robot's current state.
+      In the <strong>belief update</strong> (top), BAGEL first updates its goal belief, which is how likely each goal is to be the operator's intended one.
+      It then updates its authority belief, conditioned on the goal belief.
+      The authority belief sets how much control goes to the assistance and how much to the operator.
+      Both updates are regularized with relative entropy (KL divergence) to the previous belief, so the beliefs change smoothly from one step to the next.
+      In the <strong>policy composition</strong> (bottom), the policies are combined in the robot's configuration space.
+      Each policy has a metric that encodes in which directions and how strongly it acts (ellipses), and a desired motion (arrows).
+      The policies are combined as a metric-weighted average, with each metric scaled by the policy's belief weight.
+      The goal belief combines the goal policies into one assistance policy.
+      The authority belief then arbitrates between this assistance and the operator's policy to produce the final motion.
+      At the <strong>next step</strong> (right), the robot has moved to its new state and the cycle repeats.
+      <span class="on-touch">Tap the figure to enlarge it.</span>
+    </p>
+
+    <div class="content has-text-justified method-note">
+      <p>
+        <strong>Passivity analysis.</strong>
+        With fixed weights, the composed motion generator behaves like a passive virtual mechanical system. It can only gain energy through the operator's input.
+        Belief updates change the policy weights and can introduce jumps in stored energy.
+        We bound these jumps by the size of the weight changes and the differences between the policies' potentials and metrics.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section hero is-light" id="experiments">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experiments</h2>
+    <div class="content has-text-left key-points">
+      <ul>
+        <li><strong>Expert study in simulation.</strong> Six operators who are experienced in teleoperation and familiar with the method. Its results are descriptive, without statistical tests.</li>
+        <li><strong>Real-robot user study.</strong> 18 first-time users, comparing BAGEL, BAGEL-Fixed, and Teleop.</li>
+        <li><strong>Variants in simulation.</strong> Each isolates one design choice in shared autonomy.
+          <ul>
+            <li><strong>BAGEL-MAP</strong> selects the most likely goal.</li>
+            <li><strong>BAGEL-Fixed</strong> uses fixed, equal nominal authority weights while retaining geometric policy composition.</li>
+            <li><strong>BAGEL-Obs</strong> uses operator input only for goal inference, not for direct control.</li>
+            <li><strong>Teleop</strong> is plain teleoperation without assistance.</li>
+          </ul>
+        </li>
+        <li><strong>Autonomous baselines</strong> (point-mass navigation only). RMP-Inferred infers the goal; RMP-Oracle is given the true goal.</li>
+        <li><strong>Operator effort</strong> is the mean magnitude of the operator's commanded velocity.</li>
+        <li>The full results are in the paper.</li>
+      </ul>
+    </div>
+    <p class="expand-hint">
+      <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+      <span class="on-hover"><strong>Click a task below to expand it</strong> and see its videos and detailed results. Hover over a task for a quick summary of how each method did.</span>
+      <span class="on-touch"><strong>Tap a task below to expand it</strong> and see its videos and detailed results.</span>
+    </p>
+    <div class="columns is-multiline task-cards">
+      <div class="column is-half">
+        <div class="task-card" data-task="navigation" tabindex="0" role="button" aria-expanded="false" aria-controls="detail-navigation">
+          <div class="task-card-inner">
+            <div class="task-card-face task-card-front">
+              <video class="is-contain" src="static/videos/toy/card_navigation.mp4" muted loop playsinline autoplay preload="metadata"></video>
+              <div class="task-card-caption"><strong>Point-mass navigation</strong><span>R<sup>2</sup> and SE(2) with obstacles of increasing difficulty</span></div>
+            </div>
+            <div class="task-card-face task-card-back">
+              <h3 class="title is-5">Point-mass navigation</h3>
+              <p class="task-card-about">Steer a point mass to one of several goals in R<sup>2</sup> or SE(2). Harder obstacles can create local minima in the assistive policies, requiring the operator to guide the robot around them.</p>
+              <p class="task-card-sub">Hardest setting: L-Obstacle</p>
+              <ul class="outcomes">
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL</span><span>succeeds in all trials, less effort than Teleop</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL-MAP</span><span>comparable to BAGEL here</span></li>
+                <li><span class="outcome-icon is-fail">&#10007;</span><span class="outcome-method">BAGEL-Fixed</span><span>gets stuck near the goals (24%)</span></li>
+                <li><span class="outcome-icon is-fail">&#10007;</span><span class="outcome-method">BAGEL-Obs</span><span>can't get around the obstacle (0%)</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">Teleop</span><span>succeeds, but with more effort</span></li>
+                <li><span class="outcome-icon is-fail">&#10007;</span><span class="outcome-method">RMP-Oracle</span><span>stuck, though it knows the goal (10%)</span></li>
+              </ul>
+              <span class="task-card-more">Videos &amp; results <i class="fas fa-chevron-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="task-card" data-task="sorting" tabindex="0" role="button" aria-expanded="false" aria-controls="detail-sorting">
+          <div class="task-card-inner">
+            <div class="task-card-face task-card-front">
+              <video class="" src="static/videos/panda/sort_bagel.mp4" muted loop playsinline autoplay preload="metadata"></video>
+              <div class="task-card-caption"><strong>Cube sorting</strong><span>7-DoF FR3 in simulation &middot; 3&times; speed</span></div>
+            </div>
+            <div class="task-card-face task-card-back">
+              <h3 class="title is-5">Cube sorting</h3>
+              <p class="task-card-about">Sort three cubes into their boxes with a 7-DoF arm. Only the operator knows which box each cube goes in, so the assistance has to infer it from their input.</p>
+              <ul class="outcomes">
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL</span><span>succeeds in all trials, smooth motion</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL-MAP</span><span>comparable to BAGEL</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL-Fixed</span><span>succeeds, but less smooth motion</span></li>
+                <li><span class="outcome-icon is-fail">&#10007;</span><span class="outcome-method">BAGEL-Obs</span><span>gets stuck near the boxes (32%)</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">Teleop</span><span>succeeds, but slower and more effort</span></li>
+              </ul>
+              <span class="task-card-more">Videos &amp; results <i class="fas fa-chevron-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="task-card" data-task="stacking" tabindex="0" role="button" aria-expanded="false" aria-controls="detail-stacking">
+          <div class="task-card-inner">
+            <div class="task-card-face task-card-front">
+              <video class="" src="static/videos/panda/stack_bagel.mp4" muted loop playsinline autoplay preload="metadata"></video>
+              <div class="task-card-caption"><strong>Cube stacking</strong><span>7-DoF FR3 in simulation &middot; 3&times; speed</span></div>
+            </div>
+            <div class="task-card-face task-card-back">
+              <h3 class="title is-5">Cube stacking</h3>
+              <p class="task-card-about">Stack three cubes in an order only the operator knows. Placement has to be precise, and the assistance doesn't avoid the growing tower, so the operator must correct it.</p>
+              <ul class="outcomes">
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL</span><span>succeeds in all trials, precise placement</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL-MAP</span><span>succeeds in all trials</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">BAGEL-Fixed</span><span>succeeds, but follows the operator less</span></li>
+                <li><span class="outcome-icon is-fail">&#10007;</span><span class="outcome-method">BAGEL-Obs</span><span>cannot account for already stacked cubes (0%)</span></li>
+                <li><span class="outcome-icon is-ok">&#10003;</span><span class="outcome-method">Teleop</span><span>succeeds, less precise placement</span></li>
+              </ul>
+              <span class="task-card-more">Videos &amp; results <i class="fas fa-chevron-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="task-card" data-task="real" tabindex="0" role="button" aria-expanded="false" aria-controls="detail-real">
+          <div class="task-card-inner">
+            <div class="task-card-face task-card-front">
+              <video class="" src="static/videos/user_study/bagel.mp4" muted loop playsinline autoplay preload="metadata"></video>
+              <div class="task-card-caption"><strong>Real-robot user study</strong><span>18 participants stacking cubes &middot; 2&times; speed</span></div>
+            </div>
+            <div class="task-card-face task-card-back">
+              <h3 class="title is-5">Real-robot user study</h3>
+              <p class="task-card-about">18 first-time users stack cubes with a real FR3 and VR controllers, with noisy perception and control delays.</p>
+              <p class="task-card-sub">Ranked first (out of 18 participants)</p>
+              <ul class="tsr-bars">
+                <li class="tsr-row" style="--v: 72;"><span>BAGEL</span><span class="tsr-bar"></span><span>13</span></li>
+                <li class="tsr-row" style="--v: 28;"><span>BAGEL-Fixed</span><span class="tsr-bar"></span><span>5</span></li>
+                <li class="tsr-row" style="--v: 0;"><span>Teleop</span><span class="tsr-bar"></span><span>0</span></li>
+              </ul>
+              <p class="task-card-finding">BAGEL finished every trial and was significantly preferred over BAGEL-Fixed, although objective performance was comparable.</p>
+              <span class="task-card-more">Videos &amp; results <i class="fas fa-chevron-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="task-detail" id="detail-navigation" hidden>
+      <div class="task-detail-header">
+        <h3 class="title is-4">Point-mass navigation</h3>
+        <button class="delete is-medium task-detail-close" aria-label="Close"></button>
+      </div>
+      <img class="task-figure" src="static/images/task_navigation.png" alt="Point-mass navigation tasks R2-Toy and SE2-Toy" loading="lazy"/>
+      <p class="figure-caption has-text-centered">The operator steers the point mass to one of several goals, around obstacles of increasing difficulty.</p>
+      <h4 class="title is-5 detail-subtitle">BAGEL across all settings</h4>
+      <div class="columns is-multiline is-mobile toy-bagel-grid">
+        <div class="column is-one-third-tablet is-half-mobile">
+          <div class="rollout-cell">
+            <video src="static/videos/toy/r2_none_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>R<sup>2</sup> &middot; No Obstacle</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third-tablet is-half-mobile">
+          <div class="rollout-cell">
+            <video src="static/videos/toy/r2_i_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>R<sup>2</sup> &middot; I-Obstacle</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third-tablet is-half-mobile">
+          <div class="rollout-cell">
+            <video src="static/videos/toy/r2_l_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>R<sup>2</sup> &middot; L-Obstacle</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third-tablet is-half-mobile">
+          <div class="rollout-cell">
+            <video src="static/videos/toy/se2_none_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>SE(2) &middot; No Obstacle</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third-tablet is-half-mobile">
+          <div class="rollout-cell">
+            <video src="static/videos/toy/se2_i_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>SE(2) &middot; I-Obstacle</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third-tablet is-half-mobile">
+          <div class="rollout-cell">
+            <video src="static/videos/toy/se2_l_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>SE(2) &middot; L-Obstacle</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="figure-caption">BAGEL succeeds in all trials across the tested settings, with shorter completion times and lower commanded input magnitude than Teleop. BAGEL-MAP performs comparably in these low-dimensional tasks.</p>
+      <h4 class="title is-5 detail-subtitle">Failure modes in the L-Obstacle</h4>
+      <div class="rollout-controls">
+        <div class="buttons has-addons" data-control="space">
+          <button class="button is-selected" data-value="r2">R<sup>2</sup></button>
+          <button class="button" data-value="se2">SE(2)</button>
+        </div>
+      </div>
+      <div class="columns toy-fail-grid">
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video data-toy="l_bagel_obs" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL-Obs</span><span class="tsr-badge is-failed">0%</span></div>
+          </div>
+            <p class="rollout-note">Operator input only updates the goal estimate, so the robot can't get around the obstacle.</p>
+        </div>
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video data-toy="l_bagel_fixed" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL-Fixed</span><span class="tsr-badge is-partial">24%</span></div>
+          </div>
+            <p class="rollout-note">With fixed authority weights, the assistance continues to pull toward the goals, opposing the operator's commands when steering around the obstacle.</p>
+        </div>
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video data-toy="l_teleop" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>Teleop</span><span class="tsr-badge">100%</span></div>
+          </div>
+            <p class="rollout-note">Succeeds without help, but the operator has to steer the whole time, and it takes longer.</p>
+        </div>
+      </div>
+      <p class="figure-caption">Badges show the success rate on the L-Obstacle over all R<sup>2</sup> and SE(2) trials. RMP-Oracle, which knows the true goal but gets no operator input, succeeds in only 10%.</p>
+      <h4 class="title is-5 detail-subtitle">Results</h4>
+      <div class="content has-text-justified">
+        <p>
+          As the obstacles get harder, BAGEL-Obs and BAGEL-Fixed increasingly fail to reach the goals. BAGEL and BAGEL-MAP keep succeeding in all trials, finish faster than Teleop, and need less operator effort across all settings.
+        </p>
+      </div>
+      <img src="static/images/results_navigation.png" alt="Expert study results for point-mass navigation" loading="lazy" style="width: 100%;"/>
+      <h4 class="title is-5 detail-subtitle">How authority evolves</h4>
+      <div class="content has-text-justified">
+        <p>
+          One expert operator performs six trials in each of three R<sup>2</sup> settings.
+          In No Obstacle, the operator selects a goal. In Multi-Goal No Obstacle, a new goal is introduced after the first is reached.
+          In L-Obstacle, the operator must steer around an obstacle.
+          We compare our confidence-dependent authority transition kernel with a confidence-independent &kappa;-transition kernel and BAGEL-Fixed.
+        </p>
+        <p>
+          Our kernel shifts authority toward assistance as the goal becomes clear, increases operator authority when a new goal introduces ambiguity
+          or when the operator steers around an obstacle, and shifts back toward assistance afterward.
+          The &kappa;-transition kernel responds less distinctly and tends toward the fixed arbitration of BAGEL-Fixed.
+        </p>
+      </div>
+      <img src="static/images/results_transition_kernel.png" alt="Operator authority over episode progress for different authority transition models" loading="lazy" style="width: 100%;"/>
+      <p class="figure-caption has-text-centered">Operator authority over an episode in the three settings. The orange background indicates when the operator provides input.</p>
+    </div>
+    <div class="task-detail" id="detail-sorting" hidden>
+      <div class="task-detail-header">
+        <h3 class="title is-4">Cube sorting</h3>
+        <button class="delete is-medium task-detail-close" aria-label="Close"></button>
+      </div>
+      <img class="task-figure" src="static/images/task_sorting.png" alt="Simulated cube sorting task with collision hulls, placing frames, and grasping frames" loading="lazy"/>
+      <h4 class="title is-5 detail-subtitle">BAGEL <span class="speed-note">3&times; speed</span></h4>
+      <div class="columns">
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/sort_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL</span><span class="tsr-badge">100%</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/sort_bagel_2.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL</span><span class="tsr-badge">100%</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/sort_bagel_3.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL</span><span class="tsr-badge">100%</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="figure-caption">Runs with different cube layouts and camera views. BAGEL-MAP performs comparably. BAGEL-Fixed also succeeds, but with less smooth motion that follows the operator less closely.</p>
+      <h4 class="title is-5 detail-subtitle">Comparison <span class="speed-note">3&times; speed</span></h4>
+      <div class="columns">
+        <div class="column is-half">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/sort_bagel_obs.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL-Obs</span><span class="tsr-badge is-partial">32%</span></div>
+          </div>
+            <p class="rollout-note">Picks up the cubes, but gets stuck near the boxes.</p>
+        </div>
+        <div class="column is-half">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/sort_teleop.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>Teleop</span><span class="tsr-badge">100%</span></div>
+          </div>
+            <p class="rollout-note">Succeeds without assistance, but slower and with more operator effort than BAGEL, BAGEL-MAP, and BAGEL-Fixed.</p>
+        </div>
+      </div>
+      <h4 class="title is-5 detail-subtitle">Results</h4>
+      <div class="content has-text-justified">
+        <p>
+          BAGEL and BAGEL-MAP succeed in all trials, move most smoothly, and follow the operator closely. BAGEL-Fixed also succeeds because direct operator commands can overcome local minima, although its motion is less smooth. BAGEL-Obs succeeds in only 32% of trials.
+        </p>
+      </div>
+      <img src="static/images/results_sorting.png" alt="Expert study results for cube sorting" loading="lazy" style="width: 100%;"/>
+    </div>
+    <div class="task-detail" id="detail-stacking" hidden>
+      <div class="task-detail-header">
+        <h3 class="title is-4">Cube stacking</h3>
+        <button class="delete is-medium task-detail-close" aria-label="Close"></button>
+      </div>
+      <img class="task-figure" src="static/images/task_stacking.png" alt="Simulated cube stacking task with collision hulls, stacking frames, and grasping frames" loading="lazy"/>
+      <h4 class="title is-5 detail-subtitle">BAGEL <span class="speed-note">3&times; speed</span></h4>
+      <div class="columns">
+        <div class="column is-half">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/stack_bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL</span><span class="tsr-badge">100%</span></div>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/stack_bagel_2.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL</span><span class="tsr-badge">100%</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="figure-caption">Runs with different cube layouts. BAGEL-MAP and BAGEL-Fixed also succeed in all trials. BAGEL places the cubes slightly more precisely than both, and BAGEL-Fixed follows the operator less closely.</p>
+      <h4 class="title is-5 detail-subtitle">Comparison <span class="speed-note">3&times; speed</span></h4>
+      <div class="columns">
+        <div class="column is-half">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/stack_bagel_obs.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL-Obs</span><span class="tsr-badge is-failed">0%</span></div>
+          </div>
+            <p class="rollout-note">It can only follow the assistive policies, and these ignore cubes that are already stacked.</p>
+        </div>
+        <div class="column is-half">
+          <div class="rollout-cell">
+            <video src="static/videos/panda/stack_teleop.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>Teleop</span><span class="tsr-badge">100%</span></div>
+          </div>
+            <p class="rollout-note">Succeeds in all trials, but places the cubes less precisely than the assisted methods. Depth is hard to judge on a screen.</p>
+        </div>
+      </div>
+      <h4 class="title is-5 detail-subtitle">Results</h4>
+      <div class="content has-text-justified">
+        <p>
+          BAGEL, BAGEL-MAP, and BAGEL-Fixed succeed in all trials, faster and more precisely than Teleop. BAGEL-Obs fails in all trials.
+        </p>
+      </div>
+      <img src="static/images/results_stacking.png" alt="Expert study results for cube stacking" loading="lazy" style="width: 100%;"/>
+    </div>
+    <div class="task-detail" id="detail-real" hidden>
+      <div class="task-detail-header">
+        <h3 class="title is-4">Real-robot user study</h3>
+        <button class="delete is-medium task-detail-close" aria-label="Close"></button>
+      </div>
+      <img class="task-figure" src="static/images/task_user_study.jpg" alt="Real-robot user study setup" loading="lazy"/>
+      <p class="figure-caption has-text-centered">Participants control a 7-DoF FR3 with a VR controller and stack cubes in a fixed order that the assistance doesn't know.</p>
+      <h4 class="title is-5 detail-subtitle">Rollouts</h4>
+      <div class="columns">
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video src="static/videos/user_study/bagel.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL &middot; arbitrates between assistance and operator input</span><span class="speed-note">2&times;</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video src="static/videos/user_study/bagel_fixed.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>BAGEL-Fixed &middot; fixed arbitration can lead to opposing behaviors</span><span class="speed-note">1.5&times;</span></div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="rollout-cell">
+            <video src="static/videos/user_study/teleop.mp4" muted loop playsinline preload="none"></video>
+            <div class="rollout-label"><span>Teleop &middot; demanding and less precise</span><span class="speed-note">2&times;</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="figure-caption">
+        With fixed authority weights, assistance and operator can pull in different directions, sometimes resulting in collisions with the tower.
+        Without assistance, precise placement depends entirely on the operator, and placements were less precise.
+      </p>
+
+      <h4 class="title is-5 detail-subtitle">All participants</h4>
+      <div class="flip-tile" id="trials-tile">
+        <div class="flip-tile-inner">
+          <div class="flip-tile-face flip-tile-front" tabindex="0" role="button" aria-expanded="false" aria-controls="trials-back">
+            <video src="static/videos/user_study/all_participants.mp4" muted loop playsinline preload="none"></video>
+            <div class="task-card-caption">
+              <strong>All 18 participants, every evaluation trial</strong>
+              <span>Click to compare BAGEL, BAGEL-Fixed and Teleop trial by trial &middot; 3&times;</span>
+            </div>
+            <span class="flip-tile-hint"><i class="fas fa-th"></i> All trials</span>
+          </div>
+          <div class="flip-tile-face flip-tile-back" id="trials-back" aria-hidden="true">
+            <div class="flip-tile-back-header">
+              <h5 class="title is-5">All evaluation trials</h5>
+              <button type="button" class="button is-small is-light flip-tile-close"><i class="fas fa-undo"></i>&nbsp;Back</button>
+            </div>
+            <p class="task-card-sub">Evaluation trials completed</p>
+            <ul class="tsr-bars trial-tsr">
+              <li class="tsr-row" style="--v: 100;"><span>BAGEL</span><span class="tsr-bar"></span><span>54 / 54</span></li>
+              <li class="tsr-row" style="--v: 96.3;"><span>BAGEL-Fixed</span><span class="tsr-bar"></span><span>52 / 54</span></li>
+              <li class="tsr-row" style="--v: 96.3;"><span>Teleop</span><span class="tsr-bar"></span><span>52 / 54</span></li>
+            </ul>
+            <p class="figure-caption">
+              Each grid shows all 18 participants with one method in one evaluation trial, played at 3&times;. Together, the three trials cover every evaluation run.
+              A trial counts as completed when the tower is finished within 180&nbsp;s. Recordings include a few seconds before and after each trial, so the clock is video time, not the measured completion time.
+            </p>
+            <div class="trial-legend">
+              <span><span class="trial-chip is-done">done</span>tower completed</span>
+              <span><span class="trial-chip is-timeout">timeout</span>stopped at 180 s, counts as a failure</span>
+              <span><span class="trial-chip is-gap">not recorded</span>trial measured, but the camera stopped or did not start recording</span>
+            </div>
+            <div class="trial-toolbar">
+              <div class="trial-seg" role="group" aria-label="Evaluation trial">
+                <button type="button" data-trial="1" aria-pressed="true">Evaluation trial 1</button>
+                <button type="button" data-trial="2" aria-pressed="false">Trial 2</button>
+                <button type="button" data-trial="3" aria-pressed="false">Trial 3</button>
+              </div>
+              <div class="trial-actions">
+                <button type="button" class="button is-small is-dark" id="trials-play">Play all three together</button>
+                <button type="button" class="button is-small is-light" id="trials-restart">Restart</button>
+              </div>
+            </div>
+            <div class="trial-grids">
+              <div class="rollout-cell"><video data-key="bagel" data-manual muted playsinline controls preload="metadata"></video><div class="rollout-label" data-cap="bagel"></div></div>
+              <div class="rollout-cell"><video data-key="bagel_fixed" data-manual muted playsinline controls preload="metadata"></video><div class="rollout-label" data-cap="bagel_fixed"></div></div>
+              <div class="rollout-cell"><video data-key="teleop" data-manual muted playsinline controls preload="metadata"></video><div class="rollout-label" data-cap="teleop"></div></div>
+            </div>
+            <p class="figure-caption">
+              Four of the 162 evaluation trials were run and measured, and are included in all results, but the camera stopped or did not start recording.
+              Their tiles show a blurred frame from another trial of the same participant.
+            </p>
+            <p class="task-card-sub trial-sub">Final frame of every evaluation trial</p>
+            <p class="figure-caption">Six participants per row, each with their three evaluation trials side by side. Red frames mark the timeouts.</p>
+            <div class="trial-finals">
+              <div class="rollout-cell"><img src="static/images/user_study_final_bagel.jpg" alt="Final frames of all BAGEL evaluation trials" loading="lazy"/><div class="rollout-label"><span>BAGEL</span><span class="tsr-badge">0 timeouts</span></div></div>
+              <div class="rollout-cell"><img src="static/images/user_study_final_bagel_fixed.jpg" alt="Final frames of all BAGEL-Fixed evaluation trials" loading="lazy"/><div class="rollout-label"><span>BAGEL-Fixed</span><span class="tsr-badge is-failed">2 timeouts</span></div></div>
+              <div class="rollout-cell"><img src="static/images/user_study_final_teleop.jpg" alt="Final frames of all Teleop evaluation trials" loading="lazy"/><div class="rollout-label"><span>Teleop</span><span class="tsr-badge is-failed">2 timeouts</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="title is-5 detail-subtitle">Results</h4>
+      <div class="content has-text-justified">
+        <p>
+          BAGEL and BAGEL-Fixed achieve comparable objective performance. However, 13 of 18 participants ranked BAGEL first, and BAGEL was significantly preferred over BAGEL-Fixed. Participants also rated its assistance more favorably.
+        </p>
+      </div>
+      <img src="static/images/results_user_study.png" alt="User study results" loading="lazy" style="width: 100%;"/>
+      <img src="static/images/results_user_study_subjective.png" alt="Per-item questionnaire ratings for BAGEL, BAGEL-Fixed and Teleop" loading="lazy" style="width: 100%; margin-top: 1.5rem;"/>
+      <p class="figure-caption">
+        Box plots of the per-item ratings of the inverted NASA-TLX (top) and the C-UEQ (bottom), each from 1 to 10, where higher is more favorable. Circles mark medians, triangles means.
+        The assistance-specific items Q-AL, Q-TL and Q-TRL were collected only for BAGEL and BAGEL-Fixed.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
   </main>
-</body>
-</html>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+  </html>
